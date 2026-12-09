@@ -88,8 +88,8 @@ $connector->publish(new Envelope(new Pipe("orders"), new Message($payload)));
 | Connector | URL / Documentation                                                                      | Composer Package        |
 |-----------|------------------------------------------------------------------------------------------|-------------------------|
 | Mock      | [docs/mock-connector.md](docs/mock-connector.md)                                         | -                       |
-| RabbitMQ  | [https://github.com/byjg/rabbitmq-client](https://github.com/byjg/rabbitmq-client)       | byjg/rabbitmq-client    |
-| Redis     | [https://github.com/byjg/redis-queue-client](https://github.com/byjg/redis-queue-client) | byjg/redis-queue-client |
+| RabbitMQ  | [rabbitmq-client](https://opensource.byjg.com/docs/php/rabbitmq-client)                  | byjg/rabbitmq-client    |
+| Redis     | [redis-queue-client](https://opensource.byjg.com/docs/php/redis-queue-client)            | byjg/redis-queue-client |
 
 ## Usage
 

@@ -1,11 +1,13 @@
 # Changelog - Version 7.0
 
-> **Status: in development.** This document tracks changes landing on the `7.0` branch.
-> Nothing here is released yet, and the contents may still change.
-
 ## Breaking Changes
 
-- None.
+- **`MockConnector::consume()` processes every message in the pipe.** It took only the first message, ignored
+  the value the callback returned, and called the callback with `null` when the pipe was empty. It now passes each
+  message to the callback until the pipe is empty, then returns; `Message::REQUEUE` puts the message back at the end
+  of the pipe and `Message::EXIT` stops after that message, as the real connectors do. A test that published several
+  messages and called `consume()` once per message must return `Message::ACK | Message::EXIT` from the callback to
+  get one message per call.
 
 ## Requirements
 
@@ -15,9 +17,6 @@
 ### ByJG dependencies
 
 - `byjg/uri` is now `^7.0`.
-
-While 7.0 is unreleased these resolve to `7.0.x-dev` from each component's
-`7.0` branch, via `minimum-stability: dev` with `prefer-stable: true`.
 
 ## Toolchain
 

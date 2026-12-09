@@ -51,14 +51,26 @@ class MockConnector implements ConnectorInterface
     #[\Override]
     public function consume(Pipe $pipe, Closure $onReceive, Closure $onError, ?string $identification = null): void
     {
-        $pipe = clone $pipe;
+        $driver = $this->getDriver();
 
-        $envelope = array_shift(self::$mockedConnections[$this->getDriver()][$pipe->getName()]);
-        try {
-            $onReceive($envelope);
-        } catch (Exception | Error $ex) {
-            $onError($envelope, $ex);
-            throw $ex;
+        // A real connector waits for the next message; the mock returns when the pipe is empty
+        while (!empty(self::$mockedConnections[$driver][$pipe->getName()])) {
+            /** @var Envelope $envelope */
+            $envelope = array_shift(self::$mockedConnections[$driver][$pipe->getName()]);
+            try {
+                $result = $onReceive($envelope);
+            } catch (Exception | Error $ex) {
+                $onError($envelope, $ex);
+                throw $ex;
+            }
+
+            if (($result & Message::REQUEUE) == Message::REQUEUE) {
+                $this->publish($envelope);
+            }
+
+            if (($result & Message::EXIT) == Message::EXIT) {
+                return;
+            }
         }
     }
 }
