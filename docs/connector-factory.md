@@ -58,12 +58,12 @@ use ByJG\MessageQueueClient\Connector\ConnectorFactory;
 
 // Register different connectors
 ConnectorFactory::registerConnector(MockConnector::class);                // Supports "mock://"
-ConnectorFactory::registerConnector(RabbitMQConnector::class);           // Supports "rabbitmq://" or "amqp://"
-ConnectorFactory::registerConnector(RedisConnector::class);              // Supports "redis://"
+ConnectorFactory::registerConnector(RabbitMQConnector::class);           // Supports "amqp://" or "amqps://"
+ConnectorFactory::registerConnector(RedisQueueConnector::class);         // Supports "redis://"
 
 // Create connectors based on URI scheme
 $mockConnector = ConnectorFactory::create("mock://local");
-$rabbitConnector = ConnectorFactory::create("rabbitmq://username:password@localhost:5672/vhost");
+$rabbitConnector = ConnectorFactory::create("amqp://username:password@localhost:5672/vhost");
 $redisConnector = ConnectorFactory::create("redis://localhost:6379/0");
 ```
 

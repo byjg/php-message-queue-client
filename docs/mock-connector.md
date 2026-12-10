@@ -38,7 +38,11 @@ The usage is the same as other connectors. See the main documentation for basic 
 The MockConnector:
 - Stores messages in a static array (`$mockedConnections`) keyed by a hash of the connection URI
 - When publishing, adds the envelope to this array under the appropriate pipe name
-- When consuming, removes the first message from the array and passes it to the callback function
+- When consuming, passes each message of the pipe to the callback function, in order, and returns when the pipe is
+  empty (a real connector would wait for the next message). An empty pipe returns without calling the callback
+- The value the callback returns is honoured: `Message::REQUEUE` puts the message back at the end of the pipe, and
+  `Message::EXIT` stops consuming after that message (the others stay in the pipe). `Message::ACK` and
+  `Message::NACK` just remove the message
 - If an exception occurs during callback processing, it calls the error callback and re-throws the exception
 
 ### Protocol Information
